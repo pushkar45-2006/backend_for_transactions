@@ -38,11 +38,7 @@ userSchema.pre("save" , async function(){
 }) // used for password encryption 
 
 userSchema.methods.comparePassword = async function (password) {
-
-    console.log(password, this.password)
-
     return await bcrypt.compare(password, this.password)
-
 }
 
 const userModel = mongoose.model("user", userSchema)
