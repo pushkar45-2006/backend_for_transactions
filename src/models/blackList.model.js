@@ -1,12 +1,20 @@
-const mongoose = require("mongoose")
+const mongoose = require("mongoose");
 
-const blackListSchema = new mongoose.Schema({
+
+const tokenBlacklistSchema = new mongoose.Schema({
     token: {
         type: String,
-        required: true
+        required: [ true, "Token is required to blacklist" ],
+        unique: [ true, "Token is already blacklisted" ]
     }
-}, { timestamps: true })
+}, {
+    timestamps: true
+})
 
-const tokenBlackListModel = mongoose.model("blackList", blackListSchema)
+tokenBlacklistSchema.index({ createdAt: 1 }, {
+    expireAfterSeconds: 60 * 60 * 24 * 3 // 3 days
+})
 
-module.exports = tokenBlackListModel
+const tokenBlackListModel = mongoose.model("tokenBlackList", tokenBlacklistSchema);
+
+module.exports = tokenBlackListModel;
